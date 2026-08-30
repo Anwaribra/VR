@@ -6,8 +6,8 @@ export const STUDIO_INFO = {
   founder: "Abdallah Khaled",
   description: "VR Media is a creative media studio founded by Abdallah Khaled, creating high-quality photography, cinematic video, and creative content for cafés, restaurants, products, modern brands, and events.",
   socials: {
-    instagram: "https://www.instagram.com/vr_media_eg",
-    facebook: "https://www.facebook.com/profile.php?id=100083596813275",
+    instagram: "https://instagram.com/vrmedia",
+    facebook: "https://facebook.com/vrmedia",
     whatsapp: "https://wa.me/201000000000",
     email: "contact@vrmediastudio.com"
   }
@@ -17,16 +17,16 @@ export const PROJECTS = [
   {
     id: "project-01",
     num: "01",
-    title: "Kaili Restaurant & Café Visual Campaign",
+    title: "Culinary & Café Visual Campaign",
     category: "CAFÉ & RESTAURANT",
     year: "2026",
     heroMedia: "/assets/portfolio/project_2.jpg",
     mediaType: "image",
     aspectRatio: "portrait",
-    shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production for Kaili Restaurant & Café.",
-    fullDesc: "An immersive visual campaign captured for Kaili Restaurant & Café, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media.",
+    shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production.",
+    fullDesc: "An immersive visual campaign captured for culinary concepts, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media.",
     gallery: [
-      { url: "/assets/portfolio/project_2.jpg", caption: "Kaili Espresso & Steam Texture" },
+      { url: "/assets/portfolio/project_2.jpg", caption: "Espresso & Steam Texture" },
       { url: "/assets/portfolio/project_1.jpg", caption: "Ambient Dining Atmosphere" },
       { url: "/assets/portfolio/project_4.jpg", caption: "Artisanal Plating & Presentation" }
     ],
