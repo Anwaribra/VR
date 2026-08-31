@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import BrandIntro from './components/BrandIntro';
 import TextMasking from './components/TextMasking';
+import CampaignsSection from './components/CampaignsSection';
 import PortfolioGrid from './components/PortfolioGrid';
 import ColorGradeSlider from './components/ColorGradeSlider';
 import ProjectModal from './components/ProjectModal';
@@ -40,6 +41,9 @@ export default function App() {
 
       {/* Signature 3D Layered Text Masking Feature */}
       <TextMasking />
+
+      {/* Official Brand Campaigns & Animated GIF Showcase Section */}
+      <CampaignsSection />
 
       {/* Selected Work Portfolio Grid with Spatial Expansion */}
       <PortfolioGrid onSelectProject={(project) => setSelectedProject(project)} />
