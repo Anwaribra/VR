@@ -47,7 +47,7 @@ export default function BrandIntro() {
           {/* Service Categories Bar */}
           <div className="pt-2">
             <span className="inline-block liquid-glass-pill px-6 py-2.5 text-xs sm:text-sm font-semibold tracking-[0.25em] text-neutral-300 uppercase">
-              PHOTOGRAPHY &nbsp;/&nbsp; VIDEO &nbsp;/&nbsp; CREATIVE CONTENT
+              MARKETING MEDIA &nbsp;/&nbsp; VIDEO &nbsp;/&nbsp; CREATIVE CONTENT
             </span>
           </div>
         </motion.div>

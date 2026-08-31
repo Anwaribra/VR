@@ -4,7 +4,7 @@ export const STUDIO_INFO = {
   name: "VR MEDIA",
   tagline: "WE CREATE VISUALS THAT MAKE BRANDS STAND OUT.",
   founder: "Abdallah Khaled",
-  description: "VR Media is a creative media studio founded by Abdallah Khaled, creating high-quality photography, cinematic video, and creative content for cafés, restaurants, products, modern brands, and events.",
+  description: "VR Media is a creative media studio founded by Abdallah Khaled, creating high-quality marketing media, cinematic video, and creative content for cafés, restaurants, products, modern brands, and events.",
   socials: {
     instagram: "https://www.instagram.com/vr_media_eg",
     facebook: "https://www.facebook.com/profile.php?id=100083596813275",
@@ -23,7 +23,7 @@ export const PROJECTS = [
     heroMedia: "/assets/reels/reel_1.jpg",
     mediaType: "image",
     aspectRatio: "portrait",
-    shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production.",
+    shortDesc: "Cinematic culinary visual media, menu direction, and ambient café reel production.",
     fullDesc: "An immersive visual campaign captured for culinary concepts, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media reels.",
     gallery: [
       { url: "/assets/reels/reel_1.jpg", caption: "Official Reel Thumbnail - Café Essence" },
@@ -81,7 +81,7 @@ export const PROJECTS = [
     mediaType: "image",
     aspectRatio: "square",
     shortDesc: "Tailored visual assets for lifestyle brands, social media campaigns, and digital press kits.",
-    fullDesc: "Crafting cohesive visual stories through art-directed photography and short-form video clips designed for maximum engagement.",
+    fullDesc: "Crafting cohesive visual stories through art-directed marketing media and short-form video clips designed for maximum engagement.",
     gallery: [
       { url: "/assets/reels/reel_4.jpg", caption: "Official Reel Thumbnail - Brand Campaign" },
       { url: "/assets/portfolio/project_4.jpg", caption: "Editorial Brand Setup" },
@@ -112,8 +112,8 @@ export const PROJECTS = [
 export const SERVICES = [
   {
     num: "01",
-    title: "PHOTOGRAPHY",
-    description: "High-contrast editorial, lifestyle, and architectural photography that defines your brand aesthetics.",
+    title: "MARKETING MEDIA",
+    description: "High-contrast editorial, lifestyle, and architectural visual media that defines your brand aesthetics.",
     previewImg: "/assets/reels/reel_1.jpg"
   },
   {
@@ -131,7 +131,7 @@ export const SERVICES = [
   {
     num: "04",
     title: "PRODUCT CONTENT",
-    description: "Precision macro photography and product motion videos engineered to highlight craftsmanship.",
+    description: "Precision macro visual media and product motion videos engineered to highlight craftsmanship.",
     previewImg: "/assets/reels/reel_4.jpg"
   },
   {
