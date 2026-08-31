@@ -9,3 +9,86 @@
   background-color: var(--bg-deep);
   color: #f5f5f7;
 }
+
+/* ================================================== */
+/* SAFE-AREA DOCK SPACING & ACCESSIBILITY UTILITIES   */
+/* ================================================== */
+.pb-safe-dock {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 768px) {
+  .pb-safe-dock {
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================================================== */
+/* ARABIC RTL TYPOGRAPHY & UX ENHANCEMENTS            */
+/* ================================================== */
+[dir="rtl"] {
+  font-family: 'Cairo', 'Inter', system-ui, sans-serif !important;
+  text-align: right;
+}
+
+[dir="rtl"] .font-heading {
+  font-family: 'Cairo', 'Inter', system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+[dir="rtl"] .font-mono {
+  font-family: 'Cairo', monospace !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Prevent letter tracking breakage in Arabic text */
+[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: normal !important;
+}
+
+/* Mirror forward directional arrows in RTL mode */
+[dir="rtl"] .lucide-arrow-right,
+[dir="rtl"] .lucide-arrow-up-right,
+[dir="rtl"] .lucide-chevron-right {
+  transform: scaleX(-1);
+}
+
+/* Hover movement physics for flipped arrows in RTL */
+[dir="rtl"] .group:hover .group-hover\:translate-x-1 {
+  transform: translateX(-0.25rem) scaleX(-1) !important;
+}
+
+[dir="rtl"] .group:hover .group-hover\:translate-x-0\.5 {
+  transform: translateX(-0.125rem) scaleX(-1) !important;
+}
+
+/* RTL border swapping helpers */
+[dir="rtl"] .border-l {
+  border-left-width: 0 !important;
+  border-right-width: 1px !important;
+}
+
+[dir="rtl"] .pl-4 {
+  padding-left: 0 !important;
+  padding-right: 1rem !important;
+}
+
+[dir="rtl"] .pl-6 {
+  padding-left: 0 !important;
+  padding-right: 1.5rem !important;
+}
+
+[dir="rtl"] .pl-3 {
+  padding-left: 0 !important;
+  padding-right: 0.75rem !important;
+}

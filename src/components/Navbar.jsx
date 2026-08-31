@@ -1,31 +1,61 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Grid, Layers, User, MessageCircle, Globe } from 'lucide-react';
 import { STUDIO_INFO } from '../data/portfolioData';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar({ onOpenContact, lang = 'en', onToggleLang }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(null);
+  const [activeSection, setActiveSection] = useState('work');
+
+  const t = TRANSLATIONS[lang].nav;
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+
+      const sections = [
+        { id: 'work', offset: 200 },
+        { id: 'campaigns', offset: 200 },
+        { id: 'services', offset: 200 },
+        { id: 'about', offset: 200 },
+        { id: 'contact', offset: 200 }
+      ];
+
+      for (const section of sections) {
+        const elem = document.getElementById(section.id);
+        if (elem) {
+          const rect = elem.getBoundingClientRect();
+          if (rect.top <= section.offset && rect.bottom >= 100) {
+            setActiveSection(section.id);
+            break;
+          }
+        }
+      }
     };
+
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'WORK', href: '#work' },
-    { name: 'SERVICES', href: '#services' },
-    { name: 'ABOUT', href: '#about' },
-    { name: 'CONTACT', href: '#contact' },
+    { name: t.work, href: '#work', id: 'work' },
+    { name: t.services, href: '#services', id: 'services' },
+    { name: t.about, href: '#about', id: 'about' },
+    { name: t.contact, href: '#contact', id: 'contact' },
   ];
 
-  const handleNavClick = (e, href) => {
+  const mobileDockItems = [
+    { name: t.work, href: '#work', id: 'work', icon: Grid },
+    { name: t.services, href: '#services', id: 'services', icon: Layers },
+    { name: t.about, href: '#about', id: 'about', icon: User },
+    { name: t.chat, href: STUDIO_INFO.socials.whatsapp, id: 'chat', isExternal: true, icon: MessageCircle },
+  ];
+
+  const handleNavClick = (e, href, isExternal) => {
+    if (isExternal) return;
     e.preventDefault();
-    setMobileMenuOpen(false);
     const elem = document.querySelector(href);
     if (elem) {
       elem.scrollIntoView({ behavior: 'smooth' });
@@ -34,19 +64,23 @@ export default function Navbar({ onOpenContact }) {
 
   return (
     <>
+      {/* ================================================== */}
+      {/* 1. TOP HEADER (DESKTOP: Full Navbar / MOBILE: Centered Logo + Lang Toggle) */}
+      {/* ================================================== */}
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
+        className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none"
       >
+        {/* DESKTOP FULL NAVBAR */}
         <motion.div
           animate={{
             scale: scrolled ? 0.98 : 1,
-            backgroundColor: scrolled ? 'rgba(10, 10, 14, 0.85)' : 'rgba(12, 12, 16, 0.65)'
+            backgroundColor: scrolled ? 'rgba(10, 10, 14, 0.88)' : 'rgba(12, 12, 16, 0.65)'
           }}
           transition={{ duration: 0.3 }}
-          className="pointer-events-auto liquid-glass-pill px-5 sm:px-6 py-3 flex items-center justify-between w-full max-w-5xl shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+          className="pointer-events-auto liquid-glass-pill px-6 py-3 hidden md:flex items-center justify-between w-full max-w-5xl shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
         >
           {/* Left: Brand Logo */}
           <a href="#" className="flex items-center gap-3 group shrink-0">
@@ -57,13 +91,13 @@ export default function Navbar({ onOpenContact }) {
               alt="VR MEDIA Logo" 
               className="h-7 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]"
             />
-            <span className="font-heading font-bold text-sm tracking-[0.2em] text-white hidden sm:inline-block border-l border-white/20 pl-3">
+            <span className="font-heading font-bold text-sm tracking-[0.2em] text-white border-l rtl:border-r rtl:border-l-0 border-white/20 pl-3 rtl:pr-3 rtl:pl-0">
               MEDIA
             </span>
           </a>
 
-          {/* Desktop Nav Links with Smooth Underline Animation */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop Nav Links */}
+          <nav className="flex items-center gap-8">
             {navLinks.map((link) => {
               const isHovered = hoveredLink === link.name;
 
@@ -73,12 +107,11 @@ export default function Navbar({ onOpenContact }) {
                   href={link.href}
                   onMouseEnter={() => setHoveredLink(link.name)}
                   onMouseLeave={() => setHoveredLink(null)}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  onClick={(e) => handleNavClick(e, link.href, false)}
                   className="relative text-xs font-semibold tracking-wider text-neutral-300 hover:text-white transition-colors duration-300 py-1 uppercase"
                 >
                   <span>{link.name}</span>
 
-                  {/* Smooth Sliding Underline Animation */}
                   {isHovered && (
                     <motion.span
                       layoutId="nav-underline"
@@ -86,7 +119,7 @@ export default function Navbar({ onOpenContact }) {
                       animate={{ width: '100%' }}
                       exit={{ width: 0 }}
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute bottom-0 left-0 h-[1.5px] bg-white rounded-full"
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white rounded-full"
                     />
                   )}
                 </a>
@@ -94,86 +127,108 @@ export default function Navbar({ onOpenContact }) {
             })}
           </nav>
 
-          {/* Right Glass CTA Button */}
-          <div className="hidden md:flex items-center gap-4 shrink-0">
+          {/* Right Action Buttons: Language Switcher + CTA */}
+          <div className="flex items-center gap-3 shrink-0">
+            {/* Pure Monochrome White Language Switcher Pill */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={onToggleLang}
+              className="liquid-glass-pill px-3.5 py-2 text-xs font-mono font-bold tracking-wider text-white border border-white/25 hover:border-white flex items-center gap-1.5"
+            >
+              <Globe className="w-3.5 h-3.5 text-white/80" />
+              <span>{t.langToggle}</span>
+            </motion.button>
+
+            {/* CTA Button */}
             <motion.button
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              onClick={onOpenContact || ((e) => handleNavClick(e, '#contact'))}
+              onClick={onOpenContact || ((e) => handleNavClick(e, '#contact', false))}
               className="liquid-glass-btn text-xs font-semibold px-5 py-2.5 flex items-center gap-2 tracking-wide group"
             >
-              <span>LET’S WORK TOGETHER</span>
+              <span>{t.cta}</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </motion.button>
           </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex md:hidden items-center gap-3">
-            <button
-              onClick={onOpenContact || ((e) => handleNavClick(e, '#contact'))}
-              className="liquid-glass-btn text-[10px] font-semibold px-3 py-1.5 tracking-wider"
-            >
-              WORK TOGETHER
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-white/80 hover:text-white transition-colors rounded-full focus:outline-none"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
         </motion.div>
-      </motion.header>
 
-      {/* Mobile Glass Menu Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
+        {/* MOBILE TOP BAR: CENTERED LOGO + LANGUAGE TOGGLE */}
+        <div className="pointer-events-auto block md:hidden w-full max-w-sm relative">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-2xl pt-28 px-6 pb-10 flex flex-col justify-between md:hidden"
+            animate={{
+              backgroundColor: scrolled ? 'rgba(10, 10, 14, 0.92)' : 'rgba(12, 12, 16, 0.75)'
+            }}
+            className="liquid-glass-pill px-4 py-2 flex items-center justify-between shadow-xl border border-white/20"
           >
-            <div className="flex flex-col gap-6 items-center text-center">
+            <a href="#" className="flex items-center gap-2">
               <img 
                 src="/assets/brand/logo.png" 
                 alt="VR MEDIA Logo" 
-                className="h-10 w-auto mb-4 filter drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+                className="h-6 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
               />
+              <span className="font-heading font-black text-xs tracking-[0.2em] text-white uppercase">
+                VR MEDIA
+              </span>
+            </a>
 
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="font-heading text-2xl font-bold tracking-widest text-neutral-200 hover:text-white transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-4 text-center">
-              <button
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  if (onOpenContact) onOpenContact();
-                  else handleNavClick(e, '#contact');
-                }}
-                className="liquid-glass-btn-primary py-4 px-6 rounded-full text-sm font-semibold tracking-wider flex items-center justify-center gap-2"
-              >
-                <span>LET’S WORK TOGETHER</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-              <p className="text-xs text-neutral-500 font-light">
-                FOUNDED BY {STUDIO_INFO.founder.toUpperCase()}
-              </p>
-            </div>
+            {/* Mobile Language Switcher Pill */}
+            <button
+              onClick={onToggleLang}
+              className="liquid-glass-pill px-3 py-1 text-[11px] font-mono font-bold text-white border border-white/30 flex items-center gap-1"
+            >
+              <Globe className="w-3 h-3 text-white/80" />
+              <span>{t.langToggle}</span>
+            </button>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </motion.header>
+
+      {/* ================================================== */}
+      {/* 2. MOBILE FLOATING LIQUID GLASS BOTTOM DOCK        */}
+      {/* ================================================== */}
+      <motion.div
+        initial={{ y: 80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-[360px] pointer-events-auto block md:hidden"
+      >
+        <div className="liquid-glass-pill p-1.5 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.9)] border border-white/25 backdrop-blur-3xl bg-[#09090e]/90">
+          {mobileDockItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                target={item.isExternal ? '_blank' : '_self'}
+                rel={item.isExternal ? 'noopener noreferrer' : ''}
+                onClick={(e) => handleNavClick(e, item.href, item.isExternal)}
+                className={`relative flex flex-col items-center justify-center py-2 px-3 sm:px-4 rounded-full transition-all duration-300 flex-1 ${
+                  isActive && !item.isExternal
+                    ? 'text-white bg-white/20 border border-white/30 shadow-inner'
+                    : item.isExternal
+                    ? 'text-white bg-white/10 hover:bg-white/20'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                <Icon className={`w-4 h-4 mb-0.5 ${isActive ? 'text-white' : ''}`} />
+                <span className="text-[9px] font-mono font-bold tracking-widest uppercase">
+                  {item.name}
+                </span>
+
+                {isActive && !item.isExternal && (
+                  <motion.span
+                    layoutId="mobile-dock-active"
+                    className="absolute -bottom-1 w-1 h-1 rounded-full bg-white"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </motion.div>
     </>
   );
 }

@@ -1,51 +1,30 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import TiltCard from './TiltCard';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function CampaignsSection() {
+export default function CampaignsSection({ lang = 'en' }) {
   const [selectedPoster, setSelectedPoster] = useState(null);
+
+  const t = TRANSLATIONS[lang].campaigns;
 
   const posters = [
     {
-      id: 'poster-1',
-      title: 'THINK OUTSIDE THE BOX',
-      subTitle: 'بنفكر برا الصندوق مش بنمشي معا القطيع',
-      img: '/assets/campaigns/poster_outside_box.png',
-      desc: 'WE THINK OUTSIDE THE BOX, NOT WITH THE HERD. Art direction engineered to disrupt category norms.',
-      span: 'md:col-span-6 aspect-[4/5]'
-    },
-    {
-      id: 'poster-2',
-      title: 'THE RIGHT MOVE',
-      subTitle: 'الخطوة الصح تصنع الفرق كله',
-      img: '/assets/campaigns/poster_chess_move.png',
-      desc: 'The right move makes all the difference. Strategic creative execution designed for market leadership.',
-      span: 'md:col-span-6 aspect-[4/5]'
-    },
-    {
       id: 'poster-3',
       title: 'RESTAURANT & CULINARY MARKETING',
-      subTitle: 'ونسوق لمطاعم',
+      subTitle: lang === 'ar' ? 'ونسوق لمطاعم' : 'RESTAURANT MARKETING',
       img: '/assets/campaigns/poster_chef_restaurant.png',
-      desc: 'Tailored sensory visual marketing crafted specifically for cafés, restaurants, and gastronomy concepts.',
-      span: 'md:col-span-4 aspect-[4/5]'
-    },
-    {
-      id: 'poster-4',
-      title: 'FOCUS ON RESULTS',
-      subTitle: 'FOCUS FOCUS RESULTS',
-      img: '/assets/campaigns/poster_focus.png',
-      desc: 'Unwavering focus on creative precision and measurable campaign outcomes.',
-      span: 'md:col-span-4 aspect-[4/5]'
+      desc: lang === 'ar' ? 'تصوير وتسويق بصري عالي الجودة مخصص للمطاعم والكافيهات وحملات الأكل.' : 'Tailored sensory visual marketing crafted specifically for cafés, restaurants, and gastronomy concepts.',
+      span: 'md:col-span-6 aspect-[4/5]'
     },
     {
       id: 'poster-5',
       title: 'IDEAS THAT WIN',
-      subTitle: 'احنا بنختار الفكره الي تنجح مشروعك',
+      subTitle: lang === 'ar' ? 'احنا بنختار الفكره الي تنجح مشروعك' : 'IDEAS THAT ELEVATE YOUR BRAND',
       img: '/assets/campaigns/poster_spotlight.png',
-      desc: 'Selecting high-impact concepts that elevate your brand story and customer engagement.',
-      span: 'md:col-span-4 aspect-[4/5]'
+      desc: lang === 'ar' ? 'اختيار الأفكار الإعلانية الأكثر تأثيراً اللي تبرز هوية مشروعك وسط المنافسين.' : 'Selecting high-impact concepts that elevate your brand story and customer engagement.',
+      span: 'md:col-span-6 aspect-[4/5]'
     }
   ];
 
@@ -56,16 +35,15 @@ export default function CampaignsSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-8 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 liquid-glass-pill px-4 py-1.5 text-[11px] font-mono font-bold tracking-[0.25em] text-neutral-300 uppercase mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-white animate-pulse" />
-              <span>[ CREATIVE MANIFESTO & CAMPAIGNS ]</span>
+            <div className="inline-block liquid-glass-pill px-4 py-1.5 text-[11px] font-mono font-bold tracking-[0.25em] text-neutral-300 uppercase mb-3">
+              {t.tag}
             </div>
             <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-white tracking-tight uppercase">
-              STUDIO MANIFESTO & VISUAL ART
+              {t.title}
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-light text-neutral-400 max-w-md leading-relaxed">
-            Minimalist editorial art direction and campaign posters crafted by Abdallah Khaled for VR MEDIA.
+            {t.desc}
           </p>
         </div>
 
@@ -86,23 +64,22 @@ export default function CampaignsSection() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 z-10 liquid-glass-pill px-4 py-2">
-              <span className="text-[10px] font-mono font-bold tracking-widest text-white uppercase flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                MOTION SHOWCASE ANIMATION
+              <span className="text-[10px] font-mono font-bold tracking-widest text-white uppercase">
+                {t.showcaseTag}
               </span>
             </div>
           </div>
 
           {/* Statement Text */}
-          <div className="w-full lg:w-1/2 space-y-6 text-left">
+          <div className="w-full lg:w-1/2 space-y-6 text-left rtl:text-right">
             <span className="text-xs font-mono tracking-[0.3em] text-neutral-400 uppercase">
               CREATIVE VISION &bull; VR MEDIA
             </span>
             <h3 className="font-heading font-black text-3xl sm:text-5xl text-white uppercase tracking-tight leading-tight">
-              WE DON’T FOLLOW TRENDS. WE CREATE THEM.
+              {t.showcaseHeadline}
             </h3>
             <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
-              Every story we tell is built on strategic art direction, high-contrast lighting, and visual distinction that elevates modern brands above the noise.
+              {t.showcaseBody}
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -119,7 +96,7 @@ export default function CampaignsSection() {
           </div>
         </motion.div>
 
-        {/* 5 BRAND GRAPHIC POSTERS MASONRY GRID */}
+        {/* BRAND GRAPHIC POSTERS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
           {posters.map((poster, idx) => (
             <motion.div
@@ -136,17 +113,14 @@ export default function CampaignsSection() {
                   onClick={() => setSelectedPoster(poster)}
                   className="group relative w-full h-full rounded-[24px] sm:rounded-[30px] overflow-hidden bg-neutral-950 border border-white/15 cursor-pointer shadow-xl flex flex-col justify-end"
                 >
-                  {/* Poster Image */}
                   <img
                     src={poster.img}
                     alt={poster.title}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.92] group-hover:brightness-100"
                   />
 
-                  {/* Gradient Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
-                  {/* Bottom Text Label */}
                   <div className="relative z-10 p-6 sm:p-8 space-y-2">
                     <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-neutral-400 uppercase block">
                       {poster.subTitle}
@@ -188,7 +162,7 @@ export default function CampaignsSection() {
                 />
               </div>
 
-              <div className="w-full md:w-1/2 space-y-4 text-left p-2">
+              <div className="w-full md:w-1/2 space-y-4 text-left rtl:text-right p-2">
                 <span className="text-xs font-mono tracking-widest text-neutral-400 uppercase">
                   {selectedPoster.subTitle}
                 </span>

@@ -1,10 +1,13 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { STUDIO_INFO } from '../data/portfolioData';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function Footer() {
+export default function Footer({ lang = 'en' }) {
+  const t = TRANSLATIONS[lang].footer;
+
   return (
-    <footer className="w-full bg-[#030305] border-t border-white/10 pt-16 pb-12 px-4 sm:px-8 md:px-12 text-white">
+    <footer className="w-full bg-[#030305] border-t border-white/10 pt-16 pb-safe-dock px-4 sm:px-8 md:px-12 text-white">
       <div className="max-w-7xl mx-auto space-y-12">
         
         {/* Top Footer Row */}
@@ -68,35 +71,32 @@ export default function Footer() {
 
         {/* Bottom Credits & Refined Thinker Attribution */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-xs font-mono tracking-widest text-neutral-400 text-center md:text-left">
-            &copy; {new Date().getFullYear()} VR MEDIA. ALL RIGHTS RESERVED.
+          <p className="text-xs font-mono tracking-widest text-neutral-400 text-center md:text-left rtl:md:text-right">
+            &copy; {new Date().getFullYear()} VR MEDIA. {t.rights}
           </p>
 
-          {/* Ultra-Refined THINKER Attribution Pill with Cyan Glow */}
+          {/* Refined THINKER Attribution Pill (Subtle, never competing visually) */}
           <a
             href="https://www.thinkerlab.tech/en"
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="open"
-            className="group relative inline-flex items-center gap-3.5 liquid-glass-pill px-5 py-2.5 border border-white/15 hover:border-cyan-400/50 transition-all duration-300 shadow-xl overflow-hidden"
+            className="group relative inline-flex items-center gap-3.5 liquid-glass-pill px-5 py-2.5 border border-white/15 hover:border-cyan-400/40 transition-all duration-300 shadow-xl overflow-hidden"
           >
-            {/* Ambient Cyan Hover Glow */}
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-400/15 to-cyan-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-400/10 to-cyan-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-            {/* Thinker Chrome Liquid Logo (Clean, Transparent, Crisp) */}
             <img
               src="/assets/brand/thinker_logo.png"
               alt="THINKER Logo"
-              className="h-6 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_12px_rgba(56,189,248,0.75)] group-hover:scale-110 transition-transform duration-300"
+              className="h-6 sm:h-7 w-auto object-contain filter drop-shadow-[0_0_10px_rgba(56,189,248,0.6)] group-hover:scale-105 transition-transform duration-300"
             />
 
-            {/* Thinker Text with Cyan Glow */}
             <div className="flex items-center gap-2 font-mono tracking-widest text-xs">
               <span className="text-neutral-400 text-[11px] group-hover:text-neutral-200 transition-colors uppercase">
-                CREATED BY
+                {t.created}
               </span>
               <span className="font-heading font-extrabold text-white text-xs group-hover:text-cyan-300 transition-colors uppercase tracking-wider">
-                THINKER
+                {t.thinker}
               </span>
             </div>
 

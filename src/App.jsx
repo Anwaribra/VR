@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import BrandIntro from './components/BrandIntro';
@@ -17,6 +17,13 @@ import ContextualCursor from './components/ContextualCursor';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [lang, setLang] = useState('en'); // 'en' | 'ar'
+
+  // Update HTML document attributes dynamically for accessibility and SEO
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }, [lang]);
 
   const handleOpenContact = () => {
     const contactElem = document.querySelector('#contact');
@@ -25,54 +32,65 @@ export default function App() {
     }
   };
 
+  const handleToggleLang = () => {
+    setLang(prev => (prev === 'en' ? 'ar' : 'en'));
+  };
+
   return (
-    <div className="min-h-screen bg-[#030305] text-white selection:bg-white selection:text-black relative">
+    <div 
+      className="min-h-screen bg-[#030305] text-white selection:bg-white selection:text-black relative transition-all duration-300 antialiased"
+    >
       {/* Contextual Desktop Custom Cursor */}
       <ContextualCursor />
 
-      {/* Floating Liquid Glass Navigation Bar */}
-      <Navbar onOpenContact={handleOpenContact} />
+      {/* Floating Liquid Glass Navigation Bar with Language Switcher */}
+      <Navbar 
+        onOpenContact={handleOpenContact} 
+        lang={lang} 
+        onToggleLang={handleToggleLang} 
+      />
 
-      {/* Fullscreen Video Hero with Dual-Layer Mobile System */}
-      <Hero />
+      {/* Fullscreen Video Hero with Cinematic Scroll Scale */}
+      <Hero lang={lang} />
 
       {/* Brand Statement / Editorial Intro */}
-      <BrandIntro />
+      <BrandIntro lang={lang} />
 
       {/* Signature 3D Layered Text Masking Feature */}
-      <TextMasking />
+      <TextMasking lang={lang} />
 
       {/* Official Brand Campaigns & Animated GIF Showcase Section */}
-      <CampaignsSection />
+      <CampaignsSection lang={lang} />
 
       {/* Selected Work Portfolio Grid with Spatial Expansion */}
-      <PortfolioGrid onSelectProject={(project) => setSelectedProject(project)} />
+      <PortfolioGrid lang={lang} onSelectProject={(project) => setSelectedProject(project)} />
 
       {/* Interactive Before/After Color Grade Slider */}
-      <ColorGradeSlider />
+      <ColorGradeSlider lang={lang} />
 
       {/* Capabilities / Services */}
-      <ServicesSection onOpenContact={handleOpenContact} />
+      <ServicesSection lang={lang} onOpenContact={handleOpenContact} />
 
       {/* Creative Workflow / How We Create */}
-      <ProcessSection />
+      <ProcessSection lang={lang} />
 
       {/* Studio & Founder Vision */}
-      <AboutSection />
+      <AboutSection lang={lang} />
 
       {/* Social Feed Gallery ("From The Lens") */}
-      <SocialSection />
+      <SocialSection lang={lang} />
 
       {/* Contact Container & Actions */}
-      <ContactSection />
+      <ContactSection lang={lang} />
 
       {/* Minimal Footer */}
-      <Footer />
+      <Footer lang={lang} />
 
       {/* Spatial Case Study Expansion Experience */}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
+          lang={lang}
           onClose={() => setSelectedProject(null)}
           onSelectNext={(nextProject) => setSelectedProject(nextProject)}
         />

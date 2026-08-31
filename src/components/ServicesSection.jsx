@@ -1,124 +1,136 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { SERVICES } from '../data/portfolioData';
+import { SERVICES, STUDIO_INFO } from '../data/portfolioData';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function ServicesSection({ onOpenContact }) {
-  const [activeIdx, setActiveIdx] = useState(0);
+export default function ServicesSection({ onOpenContact, lang = 'en' }) {
+  const [activeService, setActiveService] = useState(0);
+
+  const t = TRANSLATIONS[lang].services;
 
   return (
-    <section id="services" className="w-full py-20 sm:py-28 md:py-40 px-4 sm:px-8 md:px-12 bg-[#030305] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
+    <section id="services" className="w-full py-20 sm:py-32 md:py-44 px-4 sm:px-8 md:px-12 bg-[#030305] border-t border-white/10 relative overflow-hidden">
+      
+      {/* Background Specular Glow */}
+      <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto space-y-16 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-20 pb-6 border-b border-white/10 gap-4 sm:gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-8 gap-6">
           <div>
             <span className="text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-neutral-400 uppercase">
-              [ CORE CAPABILITIES ]
+              {t.tag}
             </span>
             <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-white tracking-tight uppercase mt-2">
-              WHAT WE CREATE
+              {t.title}
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-light text-neutral-400 max-w-md leading-relaxed">
-            Tailored visual storytelling services engineered to enhance brand perception across cafés, products, campaigns, and events.
+            {t.desc}
           </p>
         </div>
 
-        {/* Layout */}
+        {/* Interactive Service List + Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Column: Horizontal Rows */}
-          <div className="lg:col-span-7 flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
+          {/* Left Column: Interactive Service Accordion Rows */}
+          <div className="lg:col-span-7 space-y-3">
             {SERVICES.map((service, idx) => {
-              const isActive = activeIdx === idx;
+              const isActive = activeService === idx;
+              const title = lang === 'ar' && service.titleAr ? service.titleAr : service.title;
+              const description = lang === 'ar' && service.descriptionAr ? service.descriptionAr : service.description;
 
               return (
-                <div key={service.num} className="flex flex-col">
-                  <div
-                    data-cursor="open"
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    onClick={() => {
-                      setActiveIdx(idx);
-                      if (onOpenContact) onOpenContact();
-                    }}
-                    className="group relative py-6 sm:py-8 px-2 sm:px-4 cursor-pointer transition-colors duration-300 hover:bg-white/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div className="flex items-baseline gap-4 sm:gap-6">
-                      <span className="font-mono text-xs sm:text-sm font-bold text-neutral-400 group-hover:text-white transition-colors">
-                        {service.num}
+                <motion.div
+                  key={service.num}
+                  onClick={() => setActiveService(idx)}
+                  className={`p-6 sm:p-8 rounded-[20px] sm:rounded-[24px] border transition-all duration-300 cursor-pointer ${
+                    isActive 
+                      ? 'bg-gradient-to-r from-[#0c0c12] to-[#07070b] border-white/25 shadow-2xl scale-[1.01]' 
+                      : 'bg-white/[0.01] border-white/10 hover:border-white/20 hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 sm:gap-6">
+                      <span className={`text-xs font-mono font-bold tracking-widest ${isActive ? 'text-white' : 'text-neutral-500'}`}>
+                        [{service.num}]
                       </span>
-                      <div>
-                        <h3 className="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-white tracking-tight uppercase group-hover:translate-x-1 transition-transform duration-300">
-                          {service.title}
-                        </h3>
-                        <p className="text-xs text-neutral-400 font-light mt-1 max-w-md">
-                          {service.description}
-                        </p>
-                      </div>
+                      <h3 className="font-heading font-black text-lg sm:text-2xl text-white tracking-tight uppercase">
+                        {title}
+                      </h3>
                     </div>
 
-                    <div className="self-end sm:self-auto flex items-center gap-2 text-white/50 group-hover:text-white transition-all duration-300">
-                      <span className="text-[10px] font-mono tracking-widest hidden sm:inline-block opacity-0 group-hover:opacity-100 transition-opacity">
-                        START PROJECT
-                      </span>
-                      <div className="p-2.5 sm:p-3 rounded-full border border-white/10 bg-white/5 group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-300">
-                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      </div>
+                    <div className={`p-2 rounded-full border transition-all ${
+                      isActive ? 'border-white/40 bg-white/10 text-white' : 'border-white/10 text-neutral-500'
+                    }`}>
+                      <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
 
-                  {/* Inline Mobile Image Preview */}
-                  {isActive && (
-                    <div className="block lg:hidden my-3 rounded-2xl overflow-hidden aspect-[16/9] border border-white/10 relative">
-                      <img 
-                        src={service.previewImg} 
-                        alt={service.title} 
-                        className="w-full h-full object-cover filter brightness-[0.8]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 flex items-end">
-                        <p className="text-[10px] font-mono tracking-widest text-neutral-300 uppercase">
-                          [{service.num}] {service.title} VISUAL PREVIEW
+                  {/* Expandable Body */}
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="mt-4 pt-4 border-t border-white/10 space-y-4"
+                      >
+                        <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed">
+                          {description}
                         </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
+
+                        <div className="pt-2 flex flex-wrap items-center gap-4">
+                          <a
+                            href={STUDIO_INFO.socials.whatsapp}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="liquid-glass-btn px-4 py-2 text-[11px] font-bold tracking-wider text-white uppercase flex items-center gap-2"
+                          >
+                            <span>{t.startProject}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               );
             })}
           </div>
 
-          {/* Right Column: Liquid Glass Preview Card */}
-          <div className="lg:col-span-5 hidden lg:block sticky top-32">
-            <div className="liquid-glass-card p-4 aspect-[4/5] relative overflow-hidden flex flex-col justify-end">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={SERVICES[activeIdx].num}
-                  src={SERVICES[activeIdx].previewImg}
-                  alt={SERVICES[activeIdx].title}
-                  initial={{ opacity: 0, scale: 1.08 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 w-full h-full object-cover filter brightness-[0.8]"
-                />
-              </AnimatePresence>
+          {/* Right Column: Dynamic Visual Preview */}
+          <div className="lg:col-span-5 relative h-[380px] sm:h-[520px] rounded-[28px] sm:rounded-[36px] overflow-hidden border border-white/15 bg-neutral-950 shadow-2xl">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={activeService}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.5 }}
+                src={SERVICES[activeService].previewImg}
+                alt={SERVICES[activeService].title}
+                className="w-full h-full object-cover filter brightness-[0.92] contrast-[1.05]"
+              />
+            </AnimatePresence>
 
-              <div className="relative z-10 p-6 liquid-glass-pill backdrop-blur-xl">
-                <span className="font-mono text-xs font-bold text-neutral-300 tracking-widest block mb-1">
-                  [{SERVICES[activeIdx].num}] CAPABILITY
-                </span>
-                <h4 className="font-heading font-black text-2xl text-white uppercase tracking-tight">
-                  {SERVICES[activeIdx].title}
-                </h4>
-                <p className="text-xs text-neutral-300 font-light mt-2">
-                  {SERVICES[activeIdx].description}
-                </p>
-              </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent pointer-events-none" />
+
+            <div className="absolute bottom-6 left-6 right-6 z-10 liquid-glass-pill p-5 space-y-1 text-left rtl:text-right">
+              <span className="text-[10px] font-mono font-bold tracking-widest text-neutral-300 uppercase">
+                [{SERVICES[activeService].num}] &bull; PREVIEW
+              </span>
+              <h4 className="font-heading font-black text-lg text-white uppercase">
+                {lang === 'ar' && SERVICES[activeService].titleAr ? SERVICES[activeService].titleAr : SERVICES[activeService].title}
+              </h4>
             </div>
           </div>
 
         </div>
+
       </div>
     </section>
   );

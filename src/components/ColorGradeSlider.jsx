@@ -1,104 +1,98 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { SlidersHorizontal } from 'lucide-react';
+import { TRANSLATIONS } from '../data/translations';
 
-export default function ColorGradeSlider() {
-  const [sliderPos, setSliderPos] = useState(50);
+export default function ColorGradeSlider({ lang = 'en' }) {
+  const [sliderPosition, setSliderPosition] = useState(50);
+  const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef(null);
-  const isDragging = useRef(false);
 
-  const handleMove = (clientX) => {
+  const t = TRANSLATIONS[lang].colorSlider;
+
+  const handleMove = useCallback((clientX) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percent = (x / rect.width) * 100;
-    setSliderPos(percent);
-  };
+    const x = clientX - rect.left;
+    let percentage = (x / rect.width) * 100;
+    if (percentage < 0) percentage = 0;
+    if (percentage > 100) percentage = 100;
+    setSliderPosition(percentage);
+  }, []);
 
   const handleTouchMove = (e) => {
-    if (e.touches && e.touches[0]) {
-      handleMove(e.touches[0].clientX);
-    }
+    handleMove(e.touches[0].clientX);
   };
 
   const handleMouseMove = (e) => {
-    if (isDragging.current) {
-      handleMove(e.clientX);
-    }
+    if (!isDragging) return;
+    handleMove(e.clientX);
   };
 
   return (
-    <section className="w-full py-24 sm:py-36 px-4 sm:px-8 md:px-12 bg-[#030305] border-t border-white/10 select-none">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full py-20 sm:py-32 md:py-40 px-4 sm:px-8 md:px-12 bg-[#030305] border-t border-white/10 relative overflow-hidden select-none">
+      <div className="max-w-7xl mx-auto space-y-12">
         
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-white/10 gap-6">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-white/10 pb-8 gap-6">
           <div>
-            <span className="text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-neutral-400 uppercase">
-              [ ART DIRECTION & COLOR ]
-            </span>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight uppercase mt-2">
-              THE VR COLOR TOUCH
+            <div className="inline-block liquid-glass-pill px-4 py-1.5 text-[11px] font-mono font-bold tracking-[0.25em] text-neutral-300 uppercase mb-3">
+              {t.tag}
+            </div>
+            <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-white tracking-tight uppercase">
+              {t.title}
             </h2>
           </div>
           <p className="text-xs sm:text-sm font-light text-neutral-400 max-w-md leading-relaxed">
-            Drag the interactive slider to compare raw camera input against VR Media's signature cinematic color grade and tone direction.
+            {t.desc}
           </p>
         </div>
 
-        {/* Interactive Before/After Frame Container */}
-        <div 
+        {/* Before / After Slider Box */}
+        <div
           ref={containerRef}
-          onMouseDown={(e) => {
-            isDragging.current = true;
-            handleMove(e.clientX);
-          }}
-          onMouseUp={() => { isDragging.current = false; }}
-          onMouseLeave={() => { isDragging.current = false; }}
+          onMouseDown={() => setIsDragging(true)}
+          onMouseUp={() => setIsDragging(false)}
+          onMouseLeave={() => setIsDragging(false)}
           onMouseMove={handleMouseMove}
           onTouchMove={handleTouchMove}
-          className="relative w-full h-[380px] sm:h-[550px] md:h-[650px] rounded-[24px] sm:rounded-[36px] overflow-hidden border border-white/15 bg-neutral-950 shadow-2xl cursor-ew-resize"
+          className="relative w-full h-[360px] sm:h-[540px] md:h-[640px] rounded-[24px] sm:rounded-[36px] overflow-hidden border border-white/15 bg-black cursor-ew-resize shadow-2xl group"
         >
-          {/* LAYER 1: GRADED CINEMATIC IMAGE (Background) */}
-          <div className="absolute inset-0 w-full h-full">
-            <img
-              src="/assets/portfolio/project_2.jpg"
-              alt="VR Cinematic Grade"
-              className="w-full h-full object-cover filter brightness-[1.05] contrast-[1.15] saturate-[1.2]"
-            />
-            {/* Graded Glass Badge */}
-            <div className="absolute top-6 right-6 liquid-glass-pill px-4 py-2 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white uppercase shadow-lg">
-              VR CINEMATIC GRADE
-            </div>
+          {/* AFTER IMAGE (Graded Cinematic) */}
+          <img
+            src="/assets/portfolio/project_1.jpg"
+            alt="VR Media Cinematic Color Grade"
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.98] contrast-[1.08]"
+          />
+          <div className="absolute top-6 right-6 z-20 liquid-glass-pill px-4 py-2 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-white uppercase">
+            {t.graded}
           </div>
 
-          {/* LAYER 2: RAW UNGRADED IMAGE (Clipped Foreground) */}
-          <div 
-            className="absolute inset-0 h-full overflow-hidden"
-            style={{ width: `${sliderPos}%` }}
+          {/* BEFORE IMAGE (Raw Camera - Desaturated & Flat) */}
+          <div
+            className="absolute inset-0 h-full overflow-hidden z-10"
+            style={{ width: `${sliderPosition}%` }}
           >
             <img
-              src="/assets/portfolio/project_2.jpg"
-              alt="Raw Ungraded Input"
-              className="absolute top-0 left-0 h-full max-w-none filter brightness-[0.8] contrast-[0.8] saturate-[0.6] sepia-[0.2]"
+              src="/assets/portfolio/project_1.jpg"
+              alt="Raw Camera Flat Log Output"
+              className="absolute inset-0 w-full h-full object-cover max-w-none filter saturate-50 contrast-[0.8] brightness-[1.1] sepia-[0.1]"
               style={{ width: containerRef.current ? `${containerRef.current.offsetWidth}px` : '100%' }}
             />
-            {/* Raw Glass Badge */}
-            <div className="absolute top-6 left-6 liquid-glass-pill px-4 py-2 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-neutral-400 uppercase shadow-lg">
-              RAW UNGRADED INPUT
+            <div className="absolute top-6 left-6 z-20 liquid-glass-pill px-4 py-2 text-[10px] sm:text-xs font-mono font-bold tracking-widest text-neutral-300 uppercase">
+              {t.raw}
             </div>
           </div>
 
-          {/* SPLIT SLIDER HANDLE */}
-          <div 
-            className="absolute top-0 bottom-0 z-30 w-[2px] bg-white cursor-ew-resize shadow-[0_0_20px_rgba(255,255,255,0.8)]"
-            style={{ left: `${sliderPos}%` }}
+          {/* SLIDER DIVIDER LINE */}
+          <div
+            className="absolute top-0 bottom-0 z-30 w-[2px] bg-white shadow-[0_0_20px_rgba(255,255,255,0.8)] pointer-events-none"
+            style={{ left: `${sliderPosition}%` }}
           >
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 liquid-glass-pill p-3 sm:p-4 text-white shadow-2xl flex items-center justify-center">
-              <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse" />
+            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full liquid-glass-pill flex items-center justify-center text-white border border-white/40 shadow-2xl">
+              <SlidersHorizontal className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </div>
-
         </div>
 
       </div>
