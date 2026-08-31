@@ -20,15 +20,15 @@ export const PROJECTS = [
     title: "Specialty Coffee & Culinary Visual Reel",
     category: "CAFÉ & RESTAURANT",
     year: "2026",
-    heroMedia: "/assets/portfolio/project_2.jpg",
+    heroMedia: "/assets/reels/reel_1.jpg",
     mediaType: "image",
     aspectRatio: "portrait",
     shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production.",
     fullDesc: "An immersive visual campaign captured for culinary concepts, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media reels.",
     gallery: [
+      { url: "/assets/reels/reel_1.jpg", caption: "Official Reel Thumbnail - Café Essence" },
       { url: "/assets/portfolio/project_2.jpg", caption: "Espresso Extraction & Steam Texture" },
-      { url: "/assets/portfolio/project_1.jpg", caption: "Ambient Dining Atmosphere" },
-      { url: "/assets/portfolio/project_4.jpg", caption: "Artisanal Plating & Presentation" }
+      { url: "/assets/portfolio/project_1.jpg", caption: "Ambient Dining Atmosphere" }
     ],
     videoUrl: "/assets/hero_video.mp4",
     instagramUrl: "https://www.instagram.com/reel/DcB4WGKBEMv/"
@@ -39,12 +39,13 @@ export const PROJECTS = [
     title: "Commercial Product Motion & Lighting",
     category: "PRODUCT CONTENT",
     year: "2026",
-    heroMedia: "/assets/hero_video.mp4",
-    mediaType: "video",
-    aspectRatio: "full",
+    heroMedia: "/assets/reels/reel_2.jpg",
+    mediaType: "image",
+    aspectRatio: "portrait",
     shortDesc: "High-contrast macro product lighting and sleek motion videos designed to highlight detail and premium craft.",
     fullDesc: "Creating crisp, modern commercial video clips that showcase products in action. Combining dramatic shadows, reflections, and liquid glass aesthetics.",
     gallery: [
+      { url: "/assets/reels/reel_2.jpg", caption: "Official Reel Thumbnail - Product Commercial" },
       { url: "/assets/portfolio/project_3.jpg", caption: "Macro Lighting Detail" },
       { url: "/assets/portfolio/project_5.jpg", caption: "Sleek Surface Reflection" }
     ],
@@ -57,12 +58,13 @@ export const PROJECTS = [
     title: "Dynamic Brand Launch & Event Coverage",
     category: "EVENT COVERAGE",
     year: "2026",
-    heroMedia: "/assets/portfolio/project_3.jpg",
+    heroMedia: "/assets/reels/reel_3.jpg",
     mediaType: "image",
     aspectRatio: "landscape",
     shortDesc: "High-energy event videography and candid atmosphere captures that convey brand culture.",
     fullDesc: "Documenting brand launch events, pop-up cafés, and creative meetups with fluid camera movements and cinematic color grading.",
     gallery: [
+      { url: "/assets/reels/reel_3.jpg", caption: "Official Reel Thumbnail - Event Atmosphere" },
       { url: "/assets/portfolio/project_3.jpg", caption: "Candid Moments & Energy" },
       { url: "/assets/portfolio/project_6.jpg", caption: "Keynote & Stage Highlights" }
     ],
@@ -75,12 +77,13 @@ export const PROJECTS = [
     title: "Modern Brand Identity & Campaign Visuals",
     category: "BRAND CAMPAIGN",
     year: "2026",
-    heroMedia: "/assets/portfolio/project_4.jpg",
+    heroMedia: "/assets/reels/reel_4.jpg",
     mediaType: "image",
     aspectRatio: "square",
     shortDesc: "Tailored visual assets for lifestyle brands, social media campaigns, and digital press kits.",
     fullDesc: "Crafting cohesive visual stories through art-directed photography and short-form video clips designed for maximum engagement.",
     gallery: [
+      { url: "/assets/reels/reel_4.jpg", caption: "Official Reel Thumbnail - Brand Campaign" },
       { url: "/assets/portfolio/project_4.jpg", caption: "Editorial Brand Setup" },
       { url: "/assets/portfolio/project_1.jpg", caption: "Color & Mood Palette" }
     ],
@@ -92,12 +95,13 @@ export const PROJECTS = [
     title: "Social Media Reel & Storytelling Production",
     category: "SOCIAL REELS",
     year: "2026",
-    heroMedia: "/assets/portfolio/project_6.jpg",
+    heroMedia: "/assets/reels/reel_5.jpg",
     mediaType: "image",
     aspectRatio: "landscape",
     shortDesc: "Fast-paced vertical and horizontal video sequences built specifically for mobile platforms.",
     fullDesc: "Optimized social media edits with dynamic pacing, rhythmic cuts, and bold color palettes tailored for Instagram Reels and TikTok.",
     gallery: [
+      { url: "/assets/reels/reel_5.jpg", caption: "Official Reel Thumbnail - Creative Reel Edit" },
       { url: "/assets/portfolio/project_6.jpg", caption: "Mobile Pacing & Edits" },
       { url: "/assets/portfolio/project_1.jpg", caption: "High Impact Visuals" }
     ],
@@ -110,31 +114,31 @@ export const SERVICES = [
     num: "01",
     title: "PHOTOGRAPHY",
     description: "High-contrast editorial, lifestyle, and architectural photography that defines your brand aesthetics.",
-    previewImg: "/assets/portfolio/project_1.jpg"
+    previewImg: "/assets/reels/reel_1.jpg"
   },
   {
     num: "02",
     title: "VIDEOGRAPHY",
     description: "Cinematic commercial video, 4K reel production, dynamic camera work, and high-end color grading.",
-    previewImg: "/assets/portfolio/project_2.jpg"
+    previewImg: "/assets/reels/reel_2.jpg"
   },
   {
     num: "03",
     title: "FOOD & CAFÉ CONTENT",
     description: "Sensory-rich food and beverage visuals crafted specifically for cafés, restaurants, and culinary concepts.",
-    previewImg: "/assets/portfolio/project_3.jpg"
+    previewImg: "/assets/reels/reel_3.jpg"
   },
   {
     num: "04",
     title: "PRODUCT CONTENT",
     description: "Precision macro photography and product motion videos engineered to highlight craftsmanship.",
-    previewImg: "/assets/portfolio/project_4.jpg"
+    previewImg: "/assets/reels/reel_4.jpg"
   },
   {
     num: "05",
     title: "EVENT COVERAGE",
     description: "Comprehensive event highlight reels, pop-up coverage, and real-time social stories.",
-    previewImg: "/assets/portfolio/project_5.jpg"
+    previewImg: "/assets/reels/reel_5.jpg"
   },
   {
     num: "06",

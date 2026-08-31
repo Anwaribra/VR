@@ -10,31 +10,31 @@ export default function SocialSection() {
   const feedItems = [
     { 
       id: 1, 
-      img: '/assets/portfolio/project_1.jpg', 
+      img: '/assets/reels/reel_1.jpg', 
       label: 'SPECIALTY COFFEE REEL',
       url: 'https://www.instagram.com/reel/DcB4WGKBEMv/'
     },
     { 
       id: 2, 
-      img: '/assets/portfolio/project_2.jpg', 
+      img: '/assets/reels/reel_2.jpg', 
       label: 'PRODUCT COMMERCIAL',
       url: 'https://www.instagram.com/reel/DcoKh7GoFUK/'
     },
     { 
       id: 3, 
-      img: '/assets/portfolio/project_3.jpg', 
+      img: '/assets/reels/reel_3.jpg', 
       label: 'EVENT ATMOSPHERE',
       url: 'https://www.instagram.com/reel/DbDR0lgtEgd/'
     },
     { 
       id: 4, 
-      img: '/assets/portfolio/project_4.jpg', 
+      img: '/assets/reels/reel_4.jpg', 
       label: 'BRAND CAMPAIGN',
       url: 'https://www.instagram.com/reel/DZh0OMUNUnh/'
     },
     { 
       id: 5, 
-      img: '/assets/portfolio/project_6.jpg', 
+      img: '/assets/reels/reel_5.jpg', 
       label: 'CREATIVE REEL EDIT',
       url: 'https://www.instagram.com/reel/DYrWxJPt4ow/'
     },
