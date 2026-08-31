@@ -92,6 +92,24 @@ export const PROJECTS = [
   {
     id: "project-05",
     num: "05",
+    title: "Editorial Fashion & Lifestyle Reel",
+    category: "EDITORIAL REEL",
+    year: "2026",
+    heroMedia: "/assets/reels/reel_6.jpg",
+    mediaType: "image",
+    aspectRatio: "portrait",
+    shortDesc: "High-fashion visual motion and art-directed lifestyle reels crafted for social media prestige.",
+    fullDesc: "Sensory editorial production incorporating dynamic pacing, rich shadows, and contemporary framing for premium lifestyle brands.",
+    gallery: [
+      { url: "/assets/reels/reel_6.jpg", caption: "Official Reel Thumbnail - Editorial Motion" },
+      { url: "/assets/portfolio/project_5.jpg", caption: "Creator Portrait Detail" }
+    ],
+    videoUrl: "/assets/hero_video.mp4",
+    instagramUrl: "https://www.instagram.com/reel/DX1zzl2o9QO/"
+  },
+  {
+    id: "project-06",
+    num: "06",
     title: "Social Media Reel & Storytelling Production",
     category: "SOCIAL REELS",
     year: "2026",
@@ -142,9 +160,9 @@ export const SERVICES = [
   },
   {
     num: "06",
-    title: "SOCIAL MEDIA CONTENT",
+    title: "EDITORIAL LIFESTYLE",
     description: "Turnkey visual assets, monthly reel packages, and creative storytelling tailored for digital channels.",
-    previewImg: "/assets/portfolio/project_6.jpg"
+    previewImg: "/assets/reels/reel_6.jpg"
   }
 ];
 

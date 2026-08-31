@@ -34,6 +34,12 @@ export default function SocialSection() {
     },
     { 
       id: 5, 
+      img: '/assets/reels/reel_6.jpg', 
+      label: 'EDITORIAL MOTION REEL',
+      url: 'https://www.instagram.com/reel/DX1zzl2o9QO/'
+    },
+    { 
+      id: 6, 
       img: '/assets/reels/reel_5.jpg', 
       label: 'CREATIVE REEL EDIT',
       url: 'https://www.instagram.com/reel/DYrWxJPt4ow/'
