@@ -17,26 +17,26 @@ export const PROJECTS = [
   {
     id: "project-01",
     num: "01",
-    title: "Kaili Restaurant & Café Visual Campaign",
+    title: "Specialty Coffee & Culinary Visual Reel",
     category: "CAFÉ & RESTAURANT",
     year: "2026",
     heroMedia: "/assets/portfolio/project_2.jpg",
     mediaType: "image",
     aspectRatio: "portrait",
-    shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production for Kaili Restaurant & Café.",
-    fullDesc: "An immersive visual campaign captured for Kaili Restaurant & Café, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media.",
+    shortDesc: "Cinematic culinary photography, menu visual direction, and ambient café reel production.",
+    fullDesc: "An immersive visual campaign captured for culinary concepts, focusing on tactile textures, steam, artisanal espresso extraction, plating details, and ambient lighting designed for high-engagement social media reels.",
     gallery: [
-      { url: "/assets/portfolio/project_2.jpg", caption: "Kaili Espresso & Steam Texture" },
+      { url: "/assets/portfolio/project_2.jpg", caption: "Espresso Extraction & Steam Texture" },
       { url: "/assets/portfolio/project_1.jpg", caption: "Ambient Dining Atmosphere" },
       { url: "/assets/portfolio/project_4.jpg", caption: "Artisanal Plating & Presentation" }
     ],
     videoUrl: "/assets/hero_video.mp4",
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
+    instagramUrl: "https://www.instagram.com/reel/DcB4WGKBEMv/"
   },
   {
     id: "project-02",
     num: "02",
-    title: "Cinematic Product Showcase",
+    title: "Commercial Product Motion & Lighting",
     category: "PRODUCT CONTENT",
     year: "2026",
     heroMedia: "/assets/hero_video.mp4",
@@ -49,7 +49,7 @@ export const PROJECTS = [
       { url: "/assets/portfolio/project_5.jpg", caption: "Sleek Surface Reflection" }
     ],
     videoUrl: "/assets/hero_video.mp4",
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
+    instagramUrl: "https://www.instagram.com/reel/DcoKh7GoFUK/"
   },
   {
     id: "project-03",
@@ -67,12 +67,12 @@ export const PROJECTS = [
       { url: "/assets/portfolio/project_6.jpg", caption: "Keynote & Stage Highlights" }
     ],
     videoUrl: "/assets/hero_video.mp4",
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
+    instagramUrl: "https://www.instagram.com/reel/DbDR0lgtEgd/"
   },
   {
     id: "project-04",
     num: "04",
-    title: "Modern Brand Identity Visuals",
+    title: "Modern Brand Identity & Campaign Visuals",
     category: "BRAND CAMPAIGN",
     year: "2026",
     heroMedia: "/assets/portfolio/project_4.jpg",
@@ -84,30 +84,13 @@ export const PROJECTS = [
       { url: "/assets/portfolio/project_4.jpg", caption: "Editorial Brand Setup" },
       { url: "/assets/portfolio/project_1.jpg", caption: "Color & Mood Palette" }
     ],
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
+    instagramUrl: "https://www.instagram.com/reel/DZh0OMUNUnh/"
   },
   {
     id: "project-05",
     num: "05",
-    title: "Behind The Lens & Editorial Portraiture",
-    category: "CREATIVE DIRECTION",
-    year: "2026",
-    heroMedia: "/assets/portfolio/project_5.jpg",
-    mediaType: "image",
-    aspectRatio: "portrait",
-    shortDesc: "Dramatic lighting and mood-focused portraiture celebrating creators and founder visions.",
-    fullDesc: "Intimate, high-contrast portraits capturing authentic creative expression and behind-the-scenes filmmaking processes.",
-    gallery: [
-      { url: "/assets/portfolio/project_5.jpg", caption: "Creator Focus" },
-      { url: "/assets/portfolio/project_2.jpg", caption: "Studio Atmosphere" }
-    ],
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
-  },
-  {
-    id: "project-06",
-    num: "06",
-    title: "Social Media Reel Formats",
-    category: "SOCIAL CONTENT",
+    title: "Social Media Reel & Storytelling Production",
+    category: "SOCIAL REELS",
     year: "2026",
     heroMedia: "/assets/portfolio/project_6.jpg",
     mediaType: "image",
@@ -118,7 +101,7 @@ export const PROJECTS = [
       { url: "/assets/portfolio/project_6.jpg", caption: "Mobile Pacing & Edits" },
       { url: "/assets/portfolio/project_1.jpg", caption: "High Impact Visuals" }
     ],
-    instagramUrl: "https://www.instagram.com/vr_media_eg"
+    instagramUrl: "https://www.instagram.com/reel/DYrWxJPt4ow/"
   }
 ];
 
