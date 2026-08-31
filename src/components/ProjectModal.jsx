@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight } from 'lucide-react';
+import { X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
+import { InstagramIcon } from './SocialIcons';
 
 export default function ProjectModal({ project, onClose, onSelectNext }) {
   useEffect(() => {
@@ -68,6 +69,23 @@ export default function ProjectModal({ project, onClose, onSelectNext }) {
               <p className="text-base sm:text-xl text-neutral-300 font-light leading-relaxed">
                 {project.fullDesc || project.shortDesc}
               </p>
+
+              {/* Direct Instagram Link Button */}
+              {project.instagramUrl && (
+                <div className="pt-2">
+                  <a
+                    href={project.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="open"
+                    className="inline-flex items-center gap-2.5 liquid-glass-btn px-5 py-2.5 text-xs font-semibold tracking-wider text-white hover:border-white transition-colors group"
+                  >
+                    <InstagramIcon className="w-4 h-4 text-white" />
+                    <span>VIEW ON INSTAGRAM</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Main Featured Media Hero */}
