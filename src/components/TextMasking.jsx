@@ -26,7 +26,6 @@ export default function TextMasking({ lang = 'en' }) {
     >
       {/* ----------------- COMPOSITION 1: "CREATE" & "OUTSIDE THE BOX" ----------------- */}
       <div 
-        data-cursor="view"
         className="relative max-w-7xl mx-auto h-[380px] sm:h-[580px] md:h-[700px] flex items-center justify-center rounded-[20px] sm:rounded-[36px] bg-gradient-to-b from-[#09090e] to-[#040406] border border-white/15 overflow-hidden shadow-2xl group"
       >
         {/* Ambient Specular Backlight */}
@@ -69,7 +68,6 @@ export default function TextMasking({ lang = 'en' }) {
 
       {/* ----------------- COMPOSITION 2: "VISUALS" & "THE RIGHT MOVE" ----------------- */}
       <div 
-        data-cursor="view"
         className="relative max-w-7xl mx-auto h-[380px] sm:h-[580px] md:h-[700px] flex items-center justify-center rounded-[20px] sm:rounded-[36px] bg-gradient-to-b from-[#060609] to-[#0a0a0f] border border-white/15 overflow-hidden shadow-2xl group"
       >
         {/* LAYER 1: Background Oversized Editorial Typography */}
@@ -109,7 +107,6 @@ export default function TextMasking({ lang = 'en' }) {
 
       {/* ----------------- COMPOSITION 3: "RESULTS" & "FOCUS" ----------------- */}
       <div 
-        data-cursor="view"
         className="relative max-w-7xl mx-auto h-[380px] sm:h-[580px] md:h-[700px] flex items-center justify-center rounded-[20px] sm:rounded-[36px] bg-gradient-to-b from-[#09090e] to-[#040406] border border-white/15 overflow-hidden shadow-2xl group"
       >
         {/* LAYER 1: Background Oversized Editorial Typography */}

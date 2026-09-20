@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles } from 'lucide-react';
 
 export default function MoodSwitcher() {
   const [currentMood, setCurrentMood] = useState('dark');
@@ -32,7 +31,6 @@ export default function MoodSwitcher() {
   return (
     <div className="liquid-glass-pill p-1 flex items-center gap-1 shadow-2xl">
       <div className="px-2 py-1 flex items-center gap-1 text-[9px] font-mono font-bold tracking-widest text-neutral-400 uppercase hidden sm:flex">
-        <Sparkles className="w-3 h-3 text-white" />
         <span>MOOD</span>
       </div>
 

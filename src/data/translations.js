@@ -1,206 +1,212 @@
-// VR MEDIA Multi-Language Translations (English & Authentic Egyptian Arabic)
+// VR MEDIA Multi-Language Translations (English & Egyptian Arabic)
 
 export const TRANSLATIONS = {
   en: {
     nav: {
-      work: "WORK",
-      services: "SERVICES",
-      about: "ABOUT",
-      campaigns: "CAMPAIGNS",
-      contact: "CONTACT",
-      cta: "LET’S WORK TOGETHER",
-      chat: "MENU",
+      work: "Work",
+      services: "What We Make",
+      process: "How We Work",
+      color: "Color Grade",
+      about: "About",
+      reels: "Reels",
+      contact: "Contact",
+      cta: "Start a Project",
+      chat: "Menu",
       langToggle: "AR"
     },
     hero: {
+      title: "VR MEDIA",
+      headlineLine1: "CINEMATIC CONTENT",
+      headlineLine2: "FOR BRANDS THAT",
+      headlineLine3: "WANT TO STAND OUT.",
+      supporting: "We create cinematic photography, video, and campaign content for cafés, restaurants, products, events, and ambitious modern brands.",
+      primaryCta: "START A PROJECT",
+      secondaryCta: "VIEW SELECTED WORK",
+      statusTag: "AVAILABLE FOR SELECTED PROJECTS",
       scroll: "SCROLL TO EXPLORE"
     },
-    brandIntro: {
-      title: "VR MEDIA",
-      tagline1: "WE CREATE VISUALS THAT",
-      tagline2: "MAKE BRANDS STAND OUT.",
-      categories: "MARKETING MEDIA / VIDEO / CREATIVE CONTENT",
-      philosophyTag: "[ CREATIVE PHILOSOPHY ]",
-      philosophyWords: ["“YOUR", "BRAND", "DESERVES", "TO", "BE", "SEEN", "DIFFERENTLY.”"],
-      desc: "VR Media is a creative media studio founded by Abdallah Khaled, creating high-quality marketing media, cinematic video, and creative content for cafés, restaurants, products, modern brands, and events."
-    },
-    textMasking: {
-      createLabel: "CREATE",
-      createSub: "[ WE THINK OUTSIDE THE BOX • NOT WITH THE HERD ]",
-      visualsLabel: "VISUALS",
-      visualsSub: "[ THE RIGHT MOVE MAKES ALL THE DIFFERENCE ]",
-      resultsLabel: "RESULTS",
-      resultsSub: "[ FOCUS • FOCUS • FOCUS • RESULTS ]",
-      badge1: "EDITORIAL MANIFESTO NO. 01",
-      badge2: "VR MEDIA • ART DIRECTION",
-      badge3: "VR MEDIA • CAMPAIGN NO. 03"
+    portfolio: {
+      tag: "Selected Work",
+      title: "Recent Projects & Visual Concepts",
+      desc: "An editorial selection of café films, product motion studies, and visual campaigns created in Mansoura.",
+      upNext: "Up Next",
+      nextProject: "View Next Case Study",
+      viewInstagram: "View Reel on Instagram",
+      viewProject: "View Case Study",
+      objectiveLabel: "Objective",
+      serviceLabel: "Service",
+      deliverablesLabel: "Deliverables",
+      resultLabel: "Result",
+      projectTypeLabel: "Category",
+      locationLabel: "Location"
     },
     campaigns: {
-      tag: "[ CREATIVE MANIFESTO & CAMPAIGNS ]",
-      title: "STUDIO MANIFESTO & VISUAL ART",
-      desc: "Minimalist editorial art direction and campaign posters crafted by Abdallah Khaled for VR MEDIA.",
-      showcaseTag: "MOTION SHOWCASE ANIMATION",
-      showcaseHeadline: "WE DON’T FOLLOW TRENDS. WE CREATE THEM.",
-      showcaseBody: "Every story we tell is built on strategic art direction, high-contrast lighting, and visual distinction that elevates modern brands above the noise."
-    },
-    portfolio: {
-      tag: "[ PORTFOLIO SHOWCASE ]",
-      title: "SELECTED WORK",
-      desc: "A curated editorial selection of photography, video clips, and creative media developed for modern cafés, products, and brands.",
-      upNext: "UP NEXT",
-      nextProject: "NEXT PROJECT",
-      viewInstagram: "VIEW ON INSTAGRAM"
-    },
-    colorSlider: {
-      tag: "[ THE VR COLOR TOUCH ]",
-      title: "CINEMATIC COLOR GRADING",
-      desc: "Drag the slider to compare raw camera output with VR Media's signature dark cinematic color grade.",
-      raw: "RAW CAMERA",
-      graded: "VR CINEMATIC GRADE"
+      tag: "STUDIO MANIFESTO & VISUAL ART",
+      title: "BRANDS ARE BUILT ON INTENTION",
+      desc: "Art-directed campaign posters, visual concepts, and creative manifestos developed for modern cafés, products, and brands.",
+      dragHint: "Drag or swipe cards to explore manifesto & visual art",
+      viewPoster: "View Full Poster"
     },
     services: {
-      tag: "[ CORE CAPABILITIES ]",
-      title: "WHAT WE CREATE",
-      desc: "Tailored visual storytelling services engineered to enhance brand perception across cafés, products, campaigns, and events.",
-      startProject: "START PROJECT"
+      tag: "What We Make",
+      title: "Clear Visual Deliverables",
+      desc: "Four focused visual production services designed to help cafés, products, and brands communicate their mood clearly."
     },
     process: {
-      tag: "[ CREATIVE WORKFLOW ]",
-      title: "HOW WE CREATE",
-      phase: "PHASE"
+      tag: "How We Work",
+      title: "A Practical 3-Step Process",
+      desc: "Structured, calm, and collaborative execution from concept through final export.",
+      phase: "Step",
+      deliverablesHeader: "Deliverables & Expectations"
+    },
+    colorSlider: {
+      tag: "Color Grading Comparison",
+      title: "Same shot. Different intention.",
+      desc: "Raw camera profile compared with the final grade used to shape contrast, warmth, shadow detail, and atmosphere.",
+      raw: "Raw camera profile",
+      graded: "Final color grade"
     },
     about: {
-      tag: "[ STUDIO & FOUNDER ]",
-      headline1: "BUILT TO MAKE",
-      headline2: "GOOD BRANDS",
-      headline3: "LOOK BETTER.",
-      desc1: "VR Media is a creative media studio founded by Abdallah Khaled, focused on creating high-end, cinematic visual content for cafés, restaurants, products, and modern brands.",
-      desc2: "We believe that every product, dish, space, and brand story deserves intentional art direction, precise lighting, and visual elegance.",
-      role: "FOUNDER & CREATIVE DIRECTOR",
-      modalTag: "ABOUT THE FOUNDER & CREATIVE DIRECTOR",
-      modalRole: "FOUNDER & MARKETING SPECIALIST • VR MEDIA",
-      quote: "“LEADING VISION. BUILDING BRANDS.”",
-      workWith: "WORK WITH ABDALLAH"
+      tag: "About VR Media / Founder",
+      title: "Visual work that feels observed, not manufactured.",
+      statement1: "I started VR Media to make visual work that feels observed, not manufactured. Most of my work begins with details: the way light moves across a table, how a product is handled, or what makes a place feel familiar.",
+      statement2: "We avoid forcing every client into a rigid agency formula. Instead, we build shot lists, lighting setups, and color grades around the natural personality of the space or product.",
+      founderName: "Abdallah Khaled",
+      role: "Founder & Creative Director",
+      studioContext: "Based in Mansoura · Available for select projects in Egypt & the region",
+      philosophyPills: ["Observed Light", "Natural Pacing", "High Contrast", "Tactile Texture"]
     },
     social: {
-      tag: "[ REELS & SOCIAL STREAM ]",
-      title: "FROM THE LENS",
-      follow: "FOLLOW @VRMEDIA"
+      tag: "Behind the Work / Reels",
+      title: "Recent Short-Form & Atmosphere Studies",
+      desc: "A collection of short reels, atmosphere studies, and motion tests from recent shoots.",
+      cta: "Watch more on Instagram"
     },
     contact: {
-      tag: "[ INITIATE COLLABORATION ]",
-      line1: "HAVE SOMETHING",
-      line2: "WORTH SHOWING?",
-      line3: "LET’S CREATE IT.",
-      desc: "Ready to elevate your brand visuals? Reach out directly via WhatsApp, phone, or connect through our social channels.",
-      cta: "START A PROJECT",
-      channelsTag: "DIRECT CONTACT CHANNELS",
-      profilesTag: "OFFICIAL PROFILES & CHAT",
-      whatsappChat: "WHATSAPP DIRECT CHAT"
+      tag: "Start a Project",
+      title: "Tell us what you’re working on",
+      subline: "Tell us about your brand, product, or upcoming shoot. We’ll reply on WhatsApp within a few hours to discuss ideas and scheduling.",
+      primaryCta: "Chat directly on WhatsApp",
+      channelsTag: "Direct Contact Methods",
+      formTitle: "Start with the basics",
+      formDesc: "Fill in the details below to open a pre-filled WhatsApp conversation directly with Abdallah Khaled.",
+      nameLabel: "Your Name",
+      brandLabel: "Brand or Project Name",
+      needLabel: "What do you need?",
+      timelineLabel: "Preferred Timeline",
+      detailsLabel: "Project Details or Reference Links",
+      needPlaceholder: "Select or specify (e.g. Café Content, Product Photography, Event Coverage)",
+      timelinePlaceholder: "e.g. Next week, Within this month, Flexible",
+      detailsPlaceholder: "Tell us briefly about the space, product, or mood you want to capture...",
+      sendBtn: "Open Prefilled WhatsApp Chat",
+      whatsappDirectNote: "Direct WhatsApp reply guaranteed within 24 hours."
     },
     footer: {
-      attribution: "DIGITAL CREATION",
-      created: "CREATED BY",
+      attribution: "Digital Creation",
+      created: "Created by",
       thinker: "THINKER",
-      rights: "ALL RIGHTS RESERVED."
+      rights: "All rights reserved."
     }
   },
   ar: {
     nav: {
-      work: "شغلنا",
-      services: "خدماتنا",
+      work: "أعمالنا",
+      services: "ماذا نقدم",
+      process: "كيف نعمل",
+      color: "تصحيح الألوان",
       about: "عن الاستوديو",
-      campaigns: "أفكارنا",
-      contact: "تواصل معانا",
-      cta: "يلا نشتغل سوا",
+      reels: "الريلز",
+      contact: "تواصل معنا",
+      cta: "ابدأ مشروعك",
       chat: "القائمة",
       langToggle: "EN"
     },
     hero: {
-      scroll: "انزل واكتشف شوية من شغلنا"
-    },
-    brandIntro: {
       title: "VR MEDIA",
-      tagline1: "بنصنع صور وفيديوهات تخلي",
-      tagline2: "البراند يبان بالشكل اللي يستحقه.",
-      categories: "ماركيتينج ميديا / إخراج فيديوهات / محتوى إبداعي",
-      philosophyTag: "[ رؤيتنا الإبداعية ]",
-      philosophyWords: ["“البراند", "بتاعك", "يستاهل", "يتشاف", "بشكل", "مختلف.”"],
-      desc: "استوديو ميديا وماركيتينج أسسه عبد الله خالد.. متخصصين في صناعة الفيديوهات المحترفة، تصوير المطاعم والكافيهات، والمنتجات، والحملات الإعلانية اللي بتسيب أثر."
-    },
-    textMasking: {
-      createLabel: "ابتكار",
-      createSub: "[ بنفكر برا الصندوق .. مش بنمشي مع القطيّع ]",
-      visualsLabel: "رؤية بصريّة",
-      visualsSub: "[ الخطوة الصح تصنع الفرق كله ]",
-      resultsLabel: "نتائج فارقة",
-      resultsSub: "[ تركيز • تركيز • تركيز • نتائج ]",
-      badge1: "مانفيستو إبداعي رقم 01",
-      badge2: "VR MEDIA • إخراج بصري",
-      badge3: "VR MEDIA • حملة رقم 03"
-    },
-    campaigns: {
-      tag: "[ أفكارنا وحملات البراند ]",
-      title: "فلسفتنا في الفكر والإخراج",
-      desc: "بوسترات وأفكار إعلانية صممها عبد الله خالد لاستوديو VR MEDIA بلمسة إخراجية مبتكرة.",
-      showcaseTag: "عروض الحركة والفيديو",
-      showcaseHeadline: "مش بنمشي ورا الموضة.. إحنا بنعملها.",
-      showcaseBody: "كل فكرة بنقولها مبنية على زوايا تصوير مظبوطة، إضاءة سينمائية، وتفاصيل تخلي براندك فارق عن الكل."
+      headlineLine1: "محتوى سينمائي",
+      headlineLine2: "للبصمات والبراندات اللي",
+      headlineLine3: "عايزه تفرق في السوق.",
+      supporting: "بنصنع تصوير، فيديوهات، وحملات إعلانية سينمائية للكافيهات، المطاعم، المنتجات، الإيفينتات، والبراندات الطموحة.",
+      primaryCta: "ابدأ مشروعك",
+      secondaryCta: "شوف أحدث شغلنا",
+      statusTag: "متاحين لاستقبال مشاريع جديدة",
+      scroll: "انزل واكتشف شغلنا"
     },
     portfolio: {
-      tag: "[ معرض الأعمال ]",
-      title: "أعمال اختارناها بعناية",
-      desc: "مجموعة من الفيديوهات والصور الإعلانية اللي نفذناها للكافيهات، المطاعم، والمنتجات، والبراندات.",
-      upNext: "المشروع الجاي",
-      nextProject: "شوف المشروع التالي",
-      viewInstagram: "شوف الريل على إنستجرام"
+      tag: "أعمال مختارة",
+      title: "مشاريع ودراسات بصرية حديثة",
+      desc: "مجموعة مختارة من أفلام الكافيهات، تصوير المنتجات، والحملات البصرية الصادرة من استوديونا بالمنصورة.",
+      upNext: "المشروع التالي",
+      nextProject: "عرض دراسة الحالة التالية",
+      viewInstagram: "مشاهدة الريل على إنستجرام",
+      viewProject: "تفاصيل دراسة الحالة",
+      objectiveLabel: "الهدف",
+      serviceLabel: "الخدمة",
+      deliverablesLabel: "المخرجات",
+      resultLabel: "النتيجة",
+      projectTypeLabel: "نوع المشروع",
+      locationLabel: "الموقع"
     },
-    colorSlider: {
-      tag: "[ لمسة VR في الألوان ]",
-      title: "تعديل وتصحيح الألوان السينمائي",
-      desc: "حرك السلايدر عشان تشوف الفرق بين تصوير الكاميرا العادي واللمسة السينمائية لألوان VR Media.",
-      raw: "تصوير الكاميرا العادي",
-      graded: "تعديل ألوان VR السينمائي"
+    campaigns: {
+      tag: "أفكارنا وحملات البراند",
+      title: "فلسفتنا في الفكر والإخراج",
+      desc: "بوسترات وأفكار إعلانية صممها عبد الله خالد لاستوديو VR MEDIA بلمسة إخراجية مبتكرة.",
+      dragHint: "اسحب الكروت يمين أو شمال للاستكشاف",
+      viewPoster: "عرض البوستر بالكامل"
     },
     services: {
-      tag: "[ إحنا بنعمل إيه؟ ]",
-      title: "خدماتنا وإمكانياتنا",
-      desc: "خدمات تصوير وإخراج إعلاني متكاملة مصممة عشان تكبّر حجم البراند بتاعك في السوق.",
-      startProject: "ابدأ مشروعك"
+      tag: "ماذا نقدم",
+      title: "مخرجات بصرية واضحة ومحددة",
+      desc: "أربعة تصنيفات رئيسية للتصوير وصناعة الفيديو لمساعدة الكافيهات والمنتجات على نقل الأجواء بوضوح."
     },
     process: {
-      tag: "[ بنشتغل إزاي؟ ]",
-      title: "خطوات تنفيذ الشغل",
-      phase: "مرحلة"
+      tag: "كيف نعمل",
+      title: "خطوات عمل عملية ومبسطة",
+      desc: "تنفيذ منظم وهادئ يبدأ من الفكرة الأولى وحتى تسليم التصدير النهائي للمنصات.",
+      phase: "خطوة",
+      deliverablesHeader: "المخرجات والتوقعات"
+    },
+    colorSlider: {
+      tag: "تصحيح الألوان",
+      title: "نفس المشهد.. بتوجيه بصري مختلف",
+      desc: "مقارنة بين تصوير الكاميرا الخام وتعديل الألوان النهائي الذي يحدد التباين والدفء وأجواء المشهد.",
+      raw: "ملف الكاميرا الخام",
+      graded: "تعديل الألوان النهائي"
     },
     about: {
-      tag: "[ الاستوديو والمؤسس ]",
-      headline1: "عملنا VR عشان نخلي",
-      headline2: "البراندات الناجحة",
-      headline3: "تظهر بشكل أفخم.",
-      desc1: "استوديو ميديا أسسه عبد الله خالد، هدفنا تقديم محتوى بصري وفيديوهات سينمائية للكافيهات والمطاعم والمنتجات.",
-      desc2: "بنؤمن إن كل منتج وكل أكلة وكل مكان ليه قصة تستاهل تتصور بإضاءة وزاوية احترافية.",
+      tag: "عن VR Media / المؤسس",
+      title: "محتوى بصري مبني على الملاحظة والهدوء، لا على الخطط الجاهزة.",
+      statement1: "بدأت VR Media لصناعة محتوى بصري يشعر المتابع أنه نابع من الملاحظة الحقيقية والتأمل. معظم شغلي يبدأ بالتفاصيل: حركة الضوء على الطاولة، طريقة التعامل مع المنتج، وما يجعل المكان مألوفاً ودافئاً.",
+      statement2: "نبتعد عن ضغط كل براند في قالب إعلاني مكرر. بدلاً من ذلك، نحدد زوايا التصوير وتوزيع الإضاءة وتعديل الألوان بناءً على الشخصية الحقيقية للمكان أو المنتج.",
+      founderName: "عبد الله خالد",
       role: "المؤسس والمدير الإبداعي",
-      modalTag: "عن المؤسس والمدير الإبداعي",
-      modalRole: "المؤسس وأخصائي التسويق • VR MEDIA",
-      quote: "“الخطوة الصح.. والفكره الصح تصنع الفرق كله.”",
-      workWith: "تواصل مع عبد الله"
+      studioContext: "من المنصورة · متاحون للمشاريع المتميزة في مصر والمنطقة",
+      philosophyPills: ["إضاءة ملاحظة", "ريتم طبيعي", "تباين متوازن", "ملمس التفاصيل"]
     },
     social: {
-      tag: "[ من عين الكاميرا ]",
-      title: "أحدث الريلز والفيديوهات",
-      follow: "تابعنا على @VRMEDIA"
+      tag: "من كواليس الشغل والريلز",
+      title: "مقاطع قصيرة ودراسات الأجواء",
+      desc: "مجموعة من الريلز القصيرة ودراسات الإضاءة وحركة الكاميرا من مواقع التصوير الأخيرة.",
+      cta: "شاهد المزيد على إنستجرام"
     },
     contact: {
-      tag: "[ يلا نبدأ سوا ]",
-      line1: "عندك مشروع حابب",
-      line2: "تطلعه بشكل مختلف؟",
-      line3: "يلا ننفذه.",
-      desc: "جاهز تفرق في شكل البراند بتاعك؟ تواصل معانا مباشرة على الواتساب، التليفون، أو السوشيال ميديا.",
-      cta: "ابدأ مشروعك على الواتساب",
-      channelsTag: "قنوات التواصل المباشر",
-      profilesTag: "حساباتنا الرسمية والشات",
-      whatsappChat: "شات الواتساب المباشر"
+      tag: "ابدأ مشروعك",
+      title: "احكيلنا عن مشروعك",
+      subline: "شاركونا تفاصيل البراند أو المنتج أو التصوير القادم. سنرد عليكم عبر الواتساب خلال ساعات لمناقشة الأفكار والمواعيد.",
+      primaryCta: "تحدث معنا مباشرة على الواتساب",
+      channelsTag: "طرق التواصل المباشر",
+      formTitle: "ابدأ بالتفاصيل الأساسية",
+      formDesc: "اكتب التفاصيل بالأسفل لتجهيز محادثة واتساب مباشرة مع عبد الله خالد.",
+      nameLabel: "الاسم",
+      brandLabel: "اسم البراند أو المشروع",
+      needLabel: "ماذا تحتاج بالتحديد؟",
+      timelineLabel: "الموعد المتوقع للتنفيذ",
+      detailsLabel: "تفاصيل المشروع أو روابط مرجعية",
+      needPlaceholder: "اختر أو حدد (مثال: محتوى كافيه، تصوير منتجات، تغطية افتتاح)",
+      timelinePlaceholder: "مثال: الأسبوع القادم، خلال هذا الشهر، مرن",
+      detailsPlaceholder: "اكتب لنا نبذة سريعة عن المكان أو المنتج أو المود المطلوب...",
+      sendBtn: "افتح محادثة الواتساب المباشرة",
+      whatsappDirectNote: "رد مباشر على الواتساب مضمون خلال 24 ساعة."
     },
     footer: {
       attribution: "صنع وتطوير رقمي",

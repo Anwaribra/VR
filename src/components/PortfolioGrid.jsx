@@ -2,124 +2,94 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
-import TiltCard from './TiltCard';
 import { TRANSLATIONS } from '../data/translations';
 
 export default function PortfolioGrid({ onSelectProject, lang = 'en' }) {
   const [hoveredId, setHoveredId] = useState(null);
-
   const t = TRANSLATIONS[lang].portfolio;
 
-  const getCardSpan = (index) => {
-    switch (index % 5) {
-      case 0:
-        return "md:col-span-8 aspect-[16/10]";
-      case 1:
-        return "md:col-span-4 aspect-[4/5]";
-      case 2:
-        return "md:col-span-4 aspect-[4/5]";
-      case 3:
-        return "md:col-span-4 aspect-square";
-      case 4:
-        return "md:col-span-4 aspect-[4/5]";
-      default:
-        return "md:col-span-6 aspect-video";
-    }
-  };
-
   return (
-    <section id="work" className="w-full py-20 sm:py-28 md:py-40 px-4 sm:px-8 md:px-12 bg-[#030305]">
-      <div className="max-w-7xl mx-auto">
+    <section id="work" className="w-full py-12 sm:py-16 md:py-20 px-4 sm:px-8 md:px-12 bg-[#030305] scroll-mt-28">
+      <div className="max-w-5xl mx-auto">
         
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-white/10 gap-4 sm:gap-6">
-          <div>
-            <span className="text-[11px] sm:text-xs font-semibold tracking-[0.3em] text-neutral-400 uppercase">
-              {t.tag}
+        {/* Section Header — compact */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 pb-4 border-b border-white/10 gap-3 sm:gap-4">
+          <div className="space-y-1">
+            <span className="text-[9px] sm:text-[10px] font-mono font-medium tracking-widest text-neutral-500 uppercase">
+              [{t.tag}]
             </span>
-            <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-white tracking-tight uppercase mt-2">
+            <h2 className="font-heading font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-tight">
               {t.title}
             </h2>
           </div>
-          <p className="text-xs sm:text-sm font-light text-neutral-400 max-w-md leading-relaxed">
+          <p className="text-[11px] sm:text-xs font-light text-neutral-400 max-w-sm leading-relaxed">
             {t.desc}
           </p>
         </div>
 
-        {/* Responsive Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8">
+        {/* Projects Grid — compact 2-column responsive layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
           {PROJECTS.map((project, idx) => {
-            const spanClass = getCardSpan(idx);
             const title = lang === 'ar' && project.titleAr ? project.titleAr : project.title;
-            const category = lang === 'ar' && project.categoryAr ? project.categoryAr : project.category;
+            const metadata = lang === 'ar' && project.metadataAr ? project.metadataAr : project.metadata;
             const shortDesc = lang === 'ar' && project.shortDescAr ? project.shortDescAr : project.shortDesc;
 
             return (
               <motion.div
                 key={project.id}
                 layoutId={`project-container-${project.id}`}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0.85, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.6, delay: (idx % 3) * 0.08 }}
-                className={`relative ${spanClass}`}
+                transition={{ duration: 0.5 }}
+                className="relative aspect-[3/4]"
               >
-                <TiltCard className="w-full h-full">
-                  <div
-                    data-cursor="view"
-                    onMouseEnter={() => setHoveredId(project.id)}
-                    onMouseLeave={() => setHoveredId(null)}
-                    onClick={() => onSelectProject(project)}
-                    className="relative w-full h-full group rounded-[22px] sm:rounded-[28px] overflow-hidden cursor-pointer bg-neutral-950 border border-white/10"
-                  >
-                    {/* Media Background */}
-                    {project.mediaType === 'video' ? (
-                      <video
-                        src={project.heroMedia}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.88] group-hover:brightness-100"
-                      />
-                    ) : (
-                      <img
-                        src={project.heroMedia}
-                        alt={title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-[0.88] group-hover:brightness-100"
-                      />
-                    )}
+                <div
+                  onMouseEnter={() => setHoveredId(project.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  onClick={() => onSelectProject(project)}
+                  className="relative w-full h-full group rounded-2xl overflow-hidden cursor-pointer bg-neutral-950 border border-white/15 hover:border-white/35 transition-all duration-300 shadow-xl"
+                >
+                  {/* Media */}
+                  {project.mediaType === 'video' ? (
+                    <video
+                      src={project.heroMedia}
+                      autoPlay loop muted playsInline
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] filter brightness-[0.8] group-hover:brightness-100"
+                    />
+                  ) : (
+                    <img
+                      src={project.heroMedia}
+                      alt={title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] filter brightness-[0.8] group-hover:brightness-100"
+                    />
+                  )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent md:opacity-80 transition-opacity duration-300 md:group-hover:opacity-95" />
+                  {/* Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-90" />
 
-                    <div className="absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
-                      <div className="liquid-glass-pill px-3 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-[11px] font-mono font-bold tracking-widest text-white">
-                        {project.num}
-                      </div>
-                    </div>
-
-                    <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="liquid-glass-pill p-2 sm:p-3 text-white">
-                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      </div>
-                    </div>
-
-                    <div className="absolute bottom-0 inset-x-0 p-5 sm:p-8 z-10 flex flex-col justify-end">
-                      <div className="space-y-1.5 sm:space-y-2">
-                        <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.25em] text-neutral-300 uppercase block">
-                          {category} &bull; {project.year}
-                        </span>
-                        <h3 className="font-heading font-extrabold text-lg sm:text-2xl md:text-3xl text-white tracking-tight uppercase group-hover:text-white transition-colors">
-                          {title}
-                        </h3>
-                        <p className="text-[11px] sm:text-xs text-neutral-300 font-light line-clamp-2 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 max-w-lg">
-                          {shortDesc}
-                        </p>
-                      </div>
+                  {/* Top Pills */}
+                  <div className="absolute top-3 inset-x-3 z-10 flex items-center justify-between gap-2">
+                    <span className="liquid-glass-pill px-2 py-0.5 text-[8px] font-mono font-medium tracking-wider text-neutral-300">
+                      {metadata}
+                    </span>
+                    <div className="liquid-glass-pill px-2 py-1 text-[8px] font-mono font-semibold tracking-wider text-white flex items-center gap-1 group-hover:bg-white group-hover:text-black transition-all">
+                      <span>{t.viewProject}</span>
+                      <ArrowUpRight className="w-2.5 h-2.5" />
                     </div>
                   </div>
-                </TiltCard>
+
+                  {/* Bottom Content */}
+                  <div className="absolute bottom-0 inset-x-0 p-4 z-10 flex flex-col justify-end space-y-1">
+                    <h3 className="font-heading font-bold text-sm sm:text-base text-white tracking-tight">
+                      {title}
+                    </h3>
+                    <p className="text-[10px] text-neutral-400 font-light line-clamp-2 max-w-xs leading-relaxed">
+                      {shortDesc}
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             );
           })}

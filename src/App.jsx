@@ -1,28 +1,29 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import BrandIntro from './components/BrandIntro';
-import TextMasking from './components/TextMasking';
-import CampaignsSection from './components/CampaignsSection';
 import PortfolioGrid from './components/PortfolioGrid';
-import ColorGradeSlider from './components/ColorGradeSlider';
-import ProjectModal from './components/ProjectModal';
+import CampaignsSection from './components/CampaignsSection';
 import ServicesSection from './components/ServicesSection';
 import ProcessSection from './components/ProcessSection';
+
 import AboutSection from './components/AboutSection';
 import SocialSection from './components/SocialSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import ProjectModal from './components/ProjectModal';
 import ContextualCursor from './components/ContextualCursor';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [lang, setLang] = useState('en'); // 'en' | 'ar'
 
-  // Update HTML document attributes dynamically for accessibility and SEO
+  // Update HTML document attributes & title dynamically for accessibility and SEO
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.title = lang === 'ar'
+      ? 'VR MEDIA — إخراج وتصوير سينمائي يبين فخامة البراند'
+      : 'VR MEDIA — Visuals That Make Brands Stand Out';
   }, [lang]);
 
   const handleOpenContact = () => {
@@ -40,53 +41,46 @@ export default function App() {
     <div 
       className="min-h-screen bg-[#030305] text-white selection:bg-white selection:text-black relative transition-all duration-300 antialiased"
     >
-      {/* Contextual Desktop Custom Cursor */}
+      {/* Contextual Desktop Custom Cursor (Active ONLY over Thinker link in footer) */}
       <ContextualCursor />
 
-      {/* Floating Liquid Glass Navigation Bar with Language Switcher */}
+      {/* Floating Liquid Glass Navigation Bar */}
       <Navbar 
         onOpenContact={handleOpenContact} 
         lang={lang} 
         onToggleLang={handleToggleLang} 
       />
 
-      {/* Fullscreen Video Hero with Cinematic Scroll Scale */}
+      {/* 1. Fullscreen Visual Hero (UNTOUCHED) */}
       <Hero lang={lang} />
 
-      {/* Brand Statement / Editorial Intro */}
-      <BrandIntro lang={lang} />
-
-      {/* Signature 3D Layered Text Masking Feature */}
-      <TextMasking lang={lang} />
-
-      {/* Official Brand Campaigns & Animated GIF Showcase Section */}
-      <CampaignsSection lang={lang} />
-
-      {/* Selected Work Portfolio Grid with Spatial Expansion */}
+      {/* 2. SECTION 1: SELECTED WORK (Case Studies & Concepts) */}
       <PortfolioGrid lang={lang} onSelectProject={(project) => setSelectedProject(project)} />
 
-      {/* Interactive Before/After Color Grade Slider */}
-      <ColorGradeSlider lang={lang} />
+      {/* 3. STUDIO MANIFESTO & VISUAL ART (3D Drag & Drop Card Deck Deck) */}
+      <CampaignsSection lang={lang} />
 
-      {/* Capabilities / Services */}
+      {/* 3. SECTION 2: WHAT WE MAKE (4 Clear Service Categories) */}
       <ServicesSection lang={lang} onOpenContact={handleOpenContact} />
 
-      {/* Creative Workflow / How We Create */}
+      {/* 4. SECTION 3: HOW WE WORK (Practical 3-Step Process) */}
       <ProcessSection lang={lang} />
 
-      {/* Studio & Founder Vision */}
-      <AboutSection lang={lang} />
 
-      {/* Social Feed Gallery ("From The Lens") */}
+
+      {/* 6. BEHIND THE WORK / REELS (Short-Form Studies) */}
       <SocialSection lang={lang} />
 
-      {/* Contact Container & Actions */}
+      {/* 7. ABOUT VR MEDIA / FOUNDER (Abdallah Khaled) */}
+      <AboutSection lang={lang} />
+
+      {/* 8. CONTACT / START A PROJECT (Human Form & WhatsApp) */}
       <ContactSection lang={lang} />
 
-      {/* Minimal Footer */}
+      {/* Footer */}
       <Footer lang={lang} />
 
-      {/* Spatial Case Study Expansion Experience */}
+      {/* Spatial Case Study Expansion Modal */}
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
